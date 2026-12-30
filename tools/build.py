@@ -71,6 +71,7 @@ def head(title, desc, up, cur=""):
 <script>try{{document.documentElement.dataset.level=JSON.parse(localStorage.getItem('pm-level'))||'easy'}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}assets/lesson.css">
 </head>
 <body>
@@ -159,4 +160,5 @@ if __name__ == "__main__":
         h = lesson(i, x)
         assert "{{" not in h and "@@" not in h
         (ROOT / "lessons" / f'{x["slug"]}.html').write_text(h, encoding="utf8")
+    (ROOT / "assets/icon.svg").write_text(PICKLE.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf8")
     print("만든 파일:", 1 + len(L))
