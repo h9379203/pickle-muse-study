@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" data-level="easy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. 결과를 확인하는 탐정 · AI 비서 교실</title>
+<meta name="description" content="자신 있게 말하는 답도 틀릴 수 있어요. 탐정이 되어 찾아봐요.">
+<script>try{document.documentElement.dataset.level=JSON.parse(localStorage.getItem('pm-level'))||'easy'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<nav class="bar" aria-label="단원"><div class="wrap"><a class="home" href="../index.html">AI 비서 교실</a><ol class="stamps"><li><a href="../lessons/01-agent.html" data-stamp="01-agent" title="대답하는 AI, 일하는 AI" aria-label="1단원 대답하는 AI, 일하는 AI">1</a></li><li><a href="../lessons/02-two.html" data-stamp="02-two" title="피클과 뮤즈는 누구일까" aria-label="2단원 피클과 뮤즈는 누구일까">2</a></li><li><a href="../lessons/03-ask.html" data-stamp="03-ask" title="똑똑하게 부탁하기" aria-label="3단원 똑똑하게 부탁하기">3</a></li><li><a href="../lessons/04-watch.html" data-stamp="04-watch" title="맡기고 지켜보기" aria-label="4단원 맡기고 지켜보기">4</a></li><li><a href="../lessons/05-check.html" data-stamp="05-check" title="결과를 확인하는 탐정" aria-label="5단원 결과를 확인하는 탐정" aria-current=page>5</a></li><li><a href="../lessons/06-safe.html" data-stamp="06-safe" title="안전하게 쓰기" aria-label="6단원 안전하게 쓰기">6</a></li><li><a href="../lessons/07-start.html" data-stamp="07-start" title="진짜로 시작하기" aria-label="7단원 진짜로 시작하기">7</a></li></ol>
+<div class="level" role="group" aria-label="설명 수준"><button data-v="easy" aria-pressed="true">쉽게</button><button data-v="deep" aria-pressed="false">자세히</button></div></div></nav>
+<header class="hero sky"><div class="wrap"><div><h1>결과를 확인하는 탐정</h1><p>자신 있게 말하는 답도 틀릴 수 있어요. 탐정이 되어 찾아봐요.</p></div><div class="pic"><svg viewBox="0 0 300 220" aria-hidden="true"><svg x="0" y="60" width="150" height="150" viewBox="0 0 200 200" aria-hidden="true"><path d="M84 168v20M116 168v20" stroke="#3a2496" stroke-width="10" stroke-linecap="round"/><path d="M100 14c14 0 20 22 34 28s36-2 42 12-12 30-12 46 18 32 12 46-28 6-42 12-20 22-34 22-20-16-34-22-36 2-42-12 12-30 12-46S18 68 24 54s28-6 42-12 20-28 34-28z" fill="#8467f0"/><circle cx="82" cy="86" r="8" fill="#1d1a3d"/><circle cx="118" cy="86" r="8" fill="#1d1a3d"/><path d="M88 106q12 12 24 0" fill="none" stroke="#1d1a3d" stroke-width="6" stroke-linecap="round"/><rect x="112" y="112" width="58" height="66" rx="8" fill="#fff" stroke="#1d1a3d" stroke-width="6"/><path d="M124 130l5 5 9-10M124 150l5 5 9-10M146 132h12M146 152h12" fill="none" stroke="#157a40" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 52q8-10 20-10" fill="none" stroke="#c9bbff" stroke-width="7" stroke-linecap="round"/></svg><circle cx="176" cy="84" r="46" fill="#fff" stroke="#1d1a3d" stroke-width="10"/><path d="M210 118l44 46" stroke="#1d1a3d" stroke-width="18" stroke-linecap="round"/><path d="M156 84l14 14 28-30" fill="none" stroke="#157a40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></header>
+<main id="main">
+<section class="wrap"><h2>먼저 맞혀 보기</h2>
+<div class="quiz"><p class="q">한 사용자가 피클에게 강의실 세 곳을 찾아 달라고 한 뒤 원래 누리집과 하나씩 맞춰 봤어요. 주소와 요금이 모두 맞은 곳은 몇 곳이었을까요?</p>
+<div class="opts">
+<button data-why="그러면 좋겠지만, 한 곳은 주소와 요금 정보가 틀렸어요.">세 곳 모두</button>
+<button data-ok data-why="한 곳은 주소가 달랐고, 요금이 적혀 있는데도 ‘공개되지 않음’이라고 답했어요.">두 곳</button>
+<button data-why="생각보다 잘했어요. 두 곳은 맞았어요.">한 곳도 없음</button>
+</div><p class="say" hidden aria-live="polite"></p></div>
+<p>AI의 답은 틀린 부분도 <b>맞는 부분과 똑같이 그럴듯해</b> 보여요. 그래서 느낌으로는 찾을 수 없고, 원래 자료와 맞춰 봐야 해요.</p></section>
+
+<section class="wrap"><h2>틀린 곳 세 군데 찾기</h2>
+<p>비서에게 “<b>토요일에 열고, 한 사람에 2만 원 이하인 체험 세 곳을 찾아 줘</b>”라고 부탁했어요. 아래 안내문과 비서의 표를 맞춰 보고, 다른 칸을 눌러 보세요.</p>
+<div class="game spot">
+<h3>원래 안내문</h3>
+<div class="src"><div><b>흙놀이 도자기 공방</b><br>1만 5천 원<br>토요일 10시~17시<br>달빛로 12</div><div><b>삐빅 로봇 교실</b><br>1만 8천 원, 재료비 8천 원 따로<br>토요일 10시~16시<br>구름길 7</div><div><b>초록발자국 숲 체험</b><br>무료<br>평일 9시~12시, 토요일은 쉼<br>숲속로 30</div></div>
+<h3>비서가 만든 표</h3>
+<div class="scroll"><table><thead><tr><th>이름</th><th>요금</th><th>토요일 시간</th><th>주소</th></tr></thead><tbody>
+<tr><th>흙놀이 도자기 공방</th><td><button>1만 5천 원</button></td><td><button>10시~17시</button></td><td><button>달빛로 12</button></td></tr>
+<tr><th>삐빅 로봇 교실</th><td><button data-bad data-why="재료비 8천 원이 빠졌어요. 합치면 2만 6천 원이라 조건에 맞지 않아요.">1만 8천 원</button></td><td><button>10시~16시</button></td><td><button>구름길 7</button></td></tr>
+<tr><th>초록발자국 숲 체험</th><td><button>무료</button></td><td><button data-bad data-why="평일 시간을 토요일 시간처럼 적었어요. 토요일은 쉬는 날이에요.">9시~12시</button></td><td><button data-bad data-why="30에서 0이 빠졌어요. 엉뚱한 곳으로 갈 뻔했어요.">숲속로 3</button></td></tr>
+</tbody></table></div>
+<p class="count">틀린 곳 3개 가운데 0개를 찾았어요.</p><p class="say" hidden aria-live="polite"></p>
+<div class="done" hidden><h3>탐정 성공!</h3><p>고쳐 보니 조건에 맞는 곳은 도자기 공방 하나뿐이에요. 확인하지 않았다면 세 곳 모두 괜찮은 줄 알았을 거예요.</p></div></div></section>
+
+<section class="wrap"><h2>모두 확인하기 힘들다면 이것만</h2>
+<ol><li><b>숫자</b>: 값, 개수, 전화번호</li><li><b>날짜와 시간</b>: 요일, 쉬는 날, 마감</li><li><b>출처</b>: 주소를 눌러 원래 글이 정말 있는지 보기</li></ol>
+<p>틀리면 크게 곤란한 것부터 봐요. 약, 돈, 여행 날짜는 어른도 꼭 다시 확인해요.</p>
+<div class="deep"><p>전화 결과는 더 조심해야 합니다. 한 사용자가 피클로 유치원 15곳에 입학 문의를 맡겼더니, 요약에서 조건이 붙은 면제를 ‘전면 무료’로 부풀린 사례가 9건 나왔다고 기록했습니다. 요약만 보지 말고 통화 내용을 글로 옮긴 기록을 함께 읽으세요.</p>
+<p><b>확인하기 쉬운 답을 받는 부탁</b> “항목마다 출처 주소와 원문 한 문장을 함께 적어 줘. 못 찾은 것은 비워 두고 ‘확인 못 함’이라고 써.” 답이 틀릴 가능성을 없애지는 못하지만, 확인하는 시간이 줄어듭니다.</p></div></section>
+<section class="wrap check" data-lesson="05-check"><h2>확인 문제</h2><p>둘 다 맞히면 5번 도장이 찍혀요.</p><div class="quiz"><p class="q">비서의 표가 아주 깔끔하고 자신 있어 보여요. 그럼 맞는 답일까요?</p><div class="opts"><button data-why="틀린 답도 똑같이 깔끔해요.">깔끔하면 맞는 답이에요</button><button data-ok data-why="맞는지는 원래 자료만 알려 줄 수 있어요.">모양과 상관없이 원래 자료를 봐야 해요</button><button data-why="맞는 것도 많아요. 확인하면 쓸모가 커져요.">표는 다 틀려요</button></div><p class="say" hidden aria-live="polite"></p></div><div class="quiz"><p class="q">시간이 1분밖에 없어요. 무엇부터 확인할까요?</p><div class="opts"><button data-why="틀려도 곤란하지 않아요.">글씨 색</button><button data-why="틀려도 곤란하지 않아요.">인사말</button><button data-ok data-why="틀리면 헛걸음을 하거나 돈을 잃을 수 있어요.">날짜와 값</button></div><p class="say" hidden aria-live="polite"></p></div><div class="done" hidden role="status"><h3>5번 도장을 받았어요!</h3><p>다음 단원으로 가 볼까요?</p></div></section>
+<div class="wrap pager"><a href="04-watch.html">이전: 맡기고 지켜보기</a><a class="next" href="06-safe.html">다음: 안전하게 쓰기</a></div>
+</main>
+<footer><div class="wrap"><p><b>확인한 자료</b> (2026년 12월 30일 기준). 서비스는 자주 바뀌니 나이, 요금, 기능은 앱에서 다시 확인하세요.</p><ul><li><a href="https://datapopcorn.ai/blog/en/pickle-ai-agent-guide">Datapopcorn: 피클 사용기(강의실 세 곳 조사 포함, 영어)</a></li><li><a href="https://gptssam.com/guides/pickle-ai-guide/">지피티쌤: 피클 사용기(유치원 15곳 전화 포함)</a></li></ul>
+<p>이 교안은 피클과 메타가 만들거나 후원한 것이 아닙니다. 그림은 새로 그린 것이고, 모의 체험은 진짜 AI를 부르지 않습니다. 이름이나 답을 바깥으로 보내지 않고, 도장과 점검 표시는 이 브라우저에만 저장합니다.</p></div></footer>
+<script src="../assets/play.js"></script>
+</body>
+</html>

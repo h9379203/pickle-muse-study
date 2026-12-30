@@ -1,0 +1,176 @@
+/* 피클 · 뮤즈 교안 공통 스타일. 색의 뜻: 초록=피클, 보라=뮤즈, 주황=나(사람), 노랑=강조 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#17152e);--soft:light-dark(#eef4ff,#232044);--soft2:light-dark(#dfe9fd,#322e5c);
+  --ink:light-dark(#1d1a3d,#f3f1ff);--mut:light-dark(#55517a,#b9b4dc);--line:light-dark(#c9d3ec,#443f72);
+  --p:light-dark(#157a40,#6fdc9a);--pbg:light-dark(#dcf5e4,#173a2a);
+  --m:light-dark(#5b3bd1,#b9a5ff);--mbg:light-dark(#ebe5ff,#332a63);
+  --me:light-dark(#b83c06,#ffab7d);--mebg:light-dark(#ffe8da,#4a2a20);
+  --go:light-dark(#157a40,#6fdc9a);--gobg:light-dark(#dcf5e4,#173a2a);
+  --wait:light-dark(#7d5a00,#ffd34d);--waitbg:light-dark(#fff1bd,#433713);
+  --stop:light-dark(#b3213c,#ff94a6);--stopbg:light-dark(#ffe1e6,#4b1f2c);
+  --sun:#ffd43b;--on-sun:#1d1a3d;--btn:light-dark(#1d1a3d,#f3f1ff);--onbtn:light-dark(#fff,#17152e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.28;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:22px}
+p{margin:12px 0;max-width:40em}
+a{color:var(--m);text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--me);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.wrap{width:min(920px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--sun);color:var(--on-sun);padding:8px 14px;z-index:9}
+
+/* 위 막대: 처음으로, 도장, 설명 수준 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.bar .home{font-family:"Jua",sans-serif;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.stamps{display:flex;gap:6px;list-style:none;margin:0 auto;padding:0}
+.stamps a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--mut);text-decoration:none;font:400 17px/1 "Jua",sans-serif}
+.stamps a[aria-current]{background:var(--btn);color:var(--onbtn)}
+.stamps a.got{background:var(--sun);color:var(--on-sun)}
+.level{display:flex;background:var(--soft);border-radius:99px;padding:4px}
+.level button{border:0;background:none;border-radius:99px;padding:5px 14px;font-size:15px;font-weight:700;color:var(--mut);white-space:nowrap}
+.level button[aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+html:not([data-level=deep]) .deep{display:none}
+.deep{border-radius:18px;background:var(--soft);padding:18px 22px;margin:20px 0;font-size:16.5px}
+.deep::before{content:"자세히";display:inline-block;font:400 15px "Jua",sans-serif;background:var(--btn);color:var(--onbtn);border-radius:99px;padding:2px 12px;margin-bottom:4px}
+.deep>:last-child{margin-bottom:0}
+
+/* 단원 머리 */
+.hero{background:var(--sun);color:var(--on-sun);padding:44px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.hero p{font-size:20px;margin-bottom:0}
+.hero .pic{width:min(300px,34vw)}
+.hero .pic svg{display:block;width:100%;height:auto}
+.hero.p{background:#bdeccb}.hero.m{background:#d9ceff}.hero.me{background:#ffcfae}.hero.sky{background:#bfe0ff}
+main section{padding:44px 0 0}
+main section:last-of-type{padding-bottom:20px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-weight:700}
+
+/* 고르는 버튼 */
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button,.pill{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 18px;text-align:left;font-weight:500}
+.opts button:hover:not(:disabled),.pill:hover{border-color:var(--ink)}
+.opts button.ok{border-color:var(--go);background:var(--gobg)}
+.opts button.no{border-color:var(--stop);background:var(--stopbg)}
+.opts button:disabled{cursor:default;opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pill{border-radius:99px;padding:8px 18px}
+.pill[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
+.main{border:0;background:var(--btn);color:var(--onbtn);border-radius:99px;padding:11px 26px;font:400 19px "Jua",sans-serif}
+.game .main{margin-top:14px}
+.quiz .opts{margin-bottom:0}
+.main:disabled{opacity:.4;cursor:default}
+.say{border-radius:16px;padding:12px 18px;margin:12px 0 0;max-width:none;background:var(--waitbg)}
+.say.ok{background:var(--gobg)}.say.no{background:var(--stopbg)}
+.say b:first-child{font-family:"Jua",sans-serif;font-weight:400;font-size:20px}
+.quiz,.game{background:var(--soft);border-radius:26px;padding:24px 26px;margin:22px 0}
+.quiz .q{font-weight:700;font-size:19px;margin-top:0}
+.game>h3:first-child,.quiz>h3:first-child{margin-bottom:4px}
+.check .quiz{margin:14px 0}
+
+/* 하나씩 나누는 카드 놀이 */
+.sort .card{background:var(--bg);border-radius:20px;padding:26px 22px;text-align:center;font:400 25px/1.4 "Jua",sans-serif;margin:14px 0;min-height:112px;display:grid;place-items:center}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{border:0;border-radius:18px;padding:14px 12px;font:400 20px/1.3 "Jua",sans-serif;background:var(--soft2)}
+.bins button small{display:block;font:500 14px/1.4 "Noto Sans KR",sans-serif}
+.bins .p{background:var(--pbg);color:var(--p)}.bins .m{background:var(--mbg);color:var(--m)}.bins .me{background:var(--mebg);color:var(--me)}
+.bins .go{background:var(--gobg);color:var(--go)}.bins .wait{background:var(--waitbg);color:var(--wait)}.bins .stop{background:var(--stopbg);color:var(--stop)}
+.bins button:disabled{cursor:default}.bins button.dim{opacity:.35}.bins button.pick{outline:4px solid currentColor}
+.count{color:var(--mut);font-size:16px;margin:0}
+
+/* 같은 부탁, 두 결과 */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.lane{background:var(--bg);border-radius:20px;padding:18px;min-height:270px}
+.lane ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.lane li{border-radius:14px;padding:9px 14px;background:var(--soft);font-size:16.5px;line-height:1.6}
+.lane li.new{animation:pop .3s}
+.lane.agent li{background:var(--pbg)}.lane li.ask{background:var(--mebg)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+
+/* 표와 비교 */
+.scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font:400 21px "Jua",sans-serif;border-bottom:3px solid var(--ink)}
+th.p{color:var(--p)}th.m{color:var(--m)}
+tbody th{white-space:nowrap;color:var(--mut);font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.duo>div{border-radius:24px;padding:22px}
+.duo .p{background:var(--pbg)}.duo .m{background:var(--mbg)}
+.duo svg{width:112px;height:112px;display:block}
+.duo h3{font-size:28px}.duo .p h3{color:var(--p)}.duo .m h3{color:var(--m)}
+.duo ul{padding-left:1.1em;margin:10px 0 0}
+
+/* 모의 휴대폰 */
+.phone{max-width:470px;margin:18px auto;background:var(--bg);border:8px solid var(--ink);border-radius:36px;padding:18px 16px}
+.phone .top{display:flex;align-items:center;gap:10px;font:400 18px "Jua",sans-serif;border-bottom:1px solid var(--line);padding-bottom:10px}
+.phone .top svg{width:42px;height:42px}
+.phone .top small{margin-left:auto;font:500 13px "Noto Sans KR",sans-serif;color:var(--mut)}
+.log{display:grid;gap:10px;padding:14px 0;max-height:430px;overflow-y:auto}
+.log div{border-radius:18px;padding:10px 15px;max-width:88%;font-size:16.5px;line-height:1.6}
+.log .a{background:var(--pbg);justify-self:start;border-bottom-left-radius:4px}
+.log .u{background:var(--mebg);justify-self:end;border-bottom-right-radius:4px}
+.log .t{justify-self:center;background:var(--waitbg);max-width:100%}
+.log dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0}
+.log dt{color:var(--mut)}.log dd{margin:0;font-weight:700}
+.phone .opts{margin:0}
+
+/* 틀린 곳 찾기 */
+.spot td button{width:100%;border:2px dashed var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;text-align:left}
+.spot td button:hover{border-color:var(--ink)}
+.spot td button.hit{border:2px solid var(--stop);background:var(--stopbg);text-decoration:line-through}
+.spot td button.fine{border:2px solid var(--go);background:var(--gobg)}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.src div{background:var(--bg);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.65}
+.src b{font:400 19px "Jua",sans-serif}
+
+/* 부탁 만들기 */
+.piece{border:0;margin:20px 0 0;padding:0}
+.piece legend{font:400 20px "Jua",sans-serif;padding:0}
+.piece .row{margin:8px 0 4px}.piece .pill{font-size:16px}
+.note{background:var(--sun);color:var(--on-sun);border-radius:6px 26px 26px 26px;padding:20px 22px;margin:18px 0;font-size:19px;line-height:1.8;white-space:pre-line;min-height:92px}
+
+/* 점검표 */
+.todo{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.todo label{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--bg);border-radius:16px;padding:12px 16px;cursor:pointer;align-items:start}
+.todo input{width:24px;height:24px;margin:3px 0 0;accent-color:var(--go)}
+.todo small{display:block;color:var(--mut);font-size:15.5px;line-height:1.6}
+.panelP{background:var(--pbg);border-radius:26px;padding:22px 24px;margin:18px 0}
+.panelM{background:var(--mbg);border-radius:26px;padding:22px 24px;margin:18px 0}
+
+/* 첫 화면 */
+.path{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.path a{display:grid;grid-template-columns:58px 1fr auto;gap:18px;align-items:center;background:var(--soft);border-radius:24px;padding:16px 22px;color:var(--ink);text-decoration:none}
+.path a:hover{background:var(--soft2)}
+.path .n{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--bg);font:400 28px "Jua",sans-serif}
+.path .got .n{background:var(--sun);color:var(--on-sun)}
+.path strong{font:400 23px/1.3 "Jua",sans-serif;display:block}
+.path span.d{color:var(--mut);font-size:16.5px}
+.path .t{color:var(--mut);font-size:15px;white-space:nowrap}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 32px;margin:18px 0}
+.words div{padding:12px 0;border-bottom:1px solid var(--line)}
+.words dt{font:400 21px "Jua",sans-serif}.words dd{margin:2px 0 0;font-size:16.5px;line-height:1.65}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-block:40px 0}
+.pager a{background:var(--soft);border-radius:99px;padding:11px 24px;text-decoration:none;color:var(--ink);font:400 19px "Jua",sans-serif}
+.pager a.next{background:var(--btn);color:var(--onbtn);margin-left:auto}
+footer{margin-top:56px;background:var(--soft);padding:28px 0 40px;font-size:15.5px;color:var(--mut)}
+footer p{max-width:none}footer ul{padding-left:1.2em;margin:8px 0}
+.done{background:var(--sun);color:var(--on-sun);border-radius:26px;padding:20px 26px;margin:20px 0}
+.done h3{font-size:26px}
+
+@media(max-width:700px){
+  body{font-size:17px}.hero{padding:28px 0}.hero .wrap{grid-template-columns:1fr}.hero .pic{width:190px;order:-1}
+  .bar .wrap{flex-wrap:wrap;gap:6px 10px;padding:8px 0;justify-content:space-between}.stamps{order:3;width:100%;justify-content:space-between;margin:0}
+  html{scroll-padding-top:116px}
+  .duo,.lanes{grid-template-columns:1fr}.lane{min-height:0}
+  .quiz,.game{padding:20px 16px;border-radius:22px}
+  .path a{grid-template-columns:48px 1fr;padding:14px 16px;gap:14px}.path .n{width:48px;height:48px}.path .t{display:none}
+  .cmp thead{display:none}.cmp tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:3px 0}
+  .cmp td::before{content:attr(data-h) " ";font:400 17px "Jua",sans-serif}.cmp td:nth-of-type(1)::before{color:var(--p)}.cmp td:nth-of-type(2)::before{color:var(--m)}
+  .spot thead{display:none}.spot tr{display:grid;gap:6px;padding:10px 0}.spot th,.spot td{border:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.pager,.hero .pic{display:none}.game,.quiz{break-inside:avoid}}

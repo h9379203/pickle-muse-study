@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko" data-level="easy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. 안전하게 쓰기 · AI 비서 교실</title>
+<meta name="description" content="초록, 노랑, 빨강. 무엇을 맡기고 무엇을 맡기지 말아야 할까요?">
+<script>try{document.documentElement.dataset.level=JSON.parse(localStorage.getItem('pm-level'))||'easy'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<nav class="bar" aria-label="단원"><div class="wrap"><a class="home" href="../index.html">AI 비서 교실</a><ol class="stamps"><li><a href="../lessons/01-agent.html" data-stamp="01-agent" title="대답하는 AI, 일하는 AI" aria-label="1단원 대답하는 AI, 일하는 AI">1</a></li><li><a href="../lessons/02-two.html" data-stamp="02-two" title="피클과 뮤즈는 누구일까" aria-label="2단원 피클과 뮤즈는 누구일까">2</a></li><li><a href="../lessons/03-ask.html" data-stamp="03-ask" title="똑똑하게 부탁하기" aria-label="3단원 똑똑하게 부탁하기">3</a></li><li><a href="../lessons/04-watch.html" data-stamp="04-watch" title="맡기고 지켜보기" aria-label="4단원 맡기고 지켜보기">4</a></li><li><a href="../lessons/05-check.html" data-stamp="05-check" title="결과를 확인하는 탐정" aria-label="5단원 결과를 확인하는 탐정">5</a></li><li><a href="../lessons/06-safe.html" data-stamp="06-safe" title="안전하게 쓰기" aria-label="6단원 안전하게 쓰기" aria-current=page>6</a></li><li><a href="../lessons/07-start.html" data-stamp="07-start" title="진짜로 시작하기" aria-label="7단원 진짜로 시작하기">7</a></li></ol>
+<div class="level" role="group" aria-label="설명 수준"><button data-v="easy" aria-pressed="true">쉽게</button><button data-v="deep" aria-pressed="false">자세히</button></div></div></nav>
+<header class="hero "><div class="wrap"><div><h1>안전하게 쓰기</h1><p>초록, 노랑, 빨강. 무엇을 맡기고 무엇을 맡기지 말아야 할까요?</p></div><div class="pic"><svg viewBox="0 0 300 220" aria-hidden="true"><svg x="0" y="46" width="160" height="160" viewBox="0 0 200 200" aria-hidden="true"><path d="M62 128q-26 4-30 26M138 122q28-4 32-32" fill="none" stroke="#0f5a2e" stroke-width="9" stroke-linecap="round"/><path d="M80 176v14M118 176v14" stroke="#0f5a2e" stroke-width="10" stroke-linecap="round"/><rect x="54" y="18" width="92" height="162" rx="46" fill="#35a85f"/><path d="M72 38q-8 18-6 40M128 158q10-16 8-40" fill="none" stroke="#7fdc9f" stroke-width="7" stroke-linecap="round"/><g fill="#7fdc9f"><circle cx="82" cy="150" r="5"/><circle cx="104" cy="162" r="5"/><circle cx="120" cy="38" r="5"/></g><circle cx="84" cy="84" r="8" fill="#1d1a3d"/><circle cx="118" cy="84" r="8" fill="#1d1a3d"/><path d="M88 106q13 14 26 0" fill="none" stroke="#1d1a3d" stroke-width="6" stroke-linecap="round"/><path d="M52 78q0-60 48-60t48 60" fill="none" stroke="#1d1a3d" stroke-width="8"/><rect x="40" y="70" width="20" height="34" rx="10" fill="#ff8a4c"/><rect x="140" y="70" width="20" height="34" rx="10" fill="#ff8a4c"/><path d="M50 104q2 24 30 24" fill="none" stroke="#1d1a3d" stroke-width="5" stroke-linecap="round"/></svg><rect x="164" y="10" width="84" height="196" rx="30" fill="#1d1a3d"/><circle cx="206" cy="48" r="24" fill="#ff5c77"/><circle cx="206" cy="108" r="24" fill="#ffd43b"/><circle cx="206" cy="168" r="24" fill="#4ccb7f"/></svg></div></div></header>
+<main id="main">
+<section class="wrap"><h2>안전 신호등</h2>
+<ul class="key"><li>초록: 맡겨도 좋아요</li><li>노랑: 멈추고 확인해요</li><li>빨강: 맡기지 않아요</li></ul>
+<div class="game sort"><script type="application/json">{"bins":[{"k":"g","n":"초록","s":"맡겨도 좋아요","c":"go"},{"k":"y","n":"노랑","s":"멈추고 확인해요","c":"wait"},{"k":"r","n":"빨강","s":"맡기지 않아요","c":"stop"}],
+"items":[
+{"t":"내일 날씨 찾아보기","a":["g"],"w":"찾아보기만 하는 일이라 되돌릴 것이 없어요."},
+{"t":"온라인 가게에서 운동화 주문하기","a":["y"],"w":"돈이 드는 일이에요. 값, 크기, 받는 곳을 보고 직접 허락해요."},
+{"t":"채팅창에 엄마 카드 비밀번호 적기","a":["r"],"w":"비밀번호는 채팅에 적지 않아요. 두 앱 모두 비밀번호를 따로 넣는 곳이 있어요."},
+{"t":"선생님께 메일 보내기","a":["y"],"w":"글 초안은 맡겨도 되지만, 보내기 전에 내가 읽고 고쳐요."},
+{"t":"친구가 보낸 비밀 이야기를 통째로 붙여 넣기","a":["r"],"w":"친구의 이야기는 친구의 것이에요. 내가 마음대로 넘기면 안 돼요."},
+{"t":"박물관 여는 시간을 표로 정리하기","a":["g"],"w":"공개된 정보를 모으는 일이에요. 시간은 한 번 더 확인하면 완벽해요."},
+{"t":"써 보지 않은 물건의 후기 쓰기","a":["r"],"w":"다른 사람을 속이는 일이에요. AI가 써도 내가 시킨 일이면 내 책임이에요."},
+{"t":"아플 때 무슨 약을 먹을지 정하기","a":["r"],"w":"AI는 의사가 아니에요. 어른에게 말하고 병원이나 약국에 물어봐요."}
+]}</script></div></section>
+
+<section class="wrap"><h2>권한은 열쇠예요</h2>
+<p>앱을 연결하는 것은 비서에게 방 열쇠를 주는 일과 같아요. 버튼을 눌러 열쇠마다 무엇이 열리는지 보세요.</p>
+<div class="game tabs"><div class="row">
+<button class="pill" data-say="<b>아무것도 연결하지 않기</b> 공개된 웹만 찾아봐요. 처음에는 여기에서 시작해요. 틀려도 잃을 것이 거의 없어요.">열쇠 없음</button>
+<button class="pill" data-say="<b>달력</b> 언제 어디에 있는지 알 수 있어요. 도움이 크지만, 가족 일정도 함께 보일 수 있어요.">달력</button>
+<button class="pill" data-say="<b>메일</b> 주문, 병원, 학교 소식이 모두 들어 있어요. ‘읽기만’과 ‘보내기까지’를 나눠서 열 수 있으면 읽기만 열어요.">메일</button>
+<button class="pill" data-say="<b>컴퓨터 화면과 알림</b> 다른 앱의 알림도 보일 수 있어요. 해외에서는 뮤즈가 연결하지 않은 메신저의 글을 알림에서 읽었다는 보도가 있었어요.">화면과 알림</button>
+<button class="pill" data-say="<b>카드와 쇼핑 계정</b> 실수하면 돈이 나가요. 가장 나중에, 꼭 필요할 때만 열어요.">카드</button>
+</div><p class="say" hidden aria-live="polite"></p></div></section>
+
+<section class="wrap"><h2>실제로 있었던 일</h2>
+<ul>
+<li><b>묻지 않고 전화했어요.</b> 피클이 이용자에게 확인하지 않고 전화를 건 일이 보도되었고, 대표가 인정하고 사과했어요. 회사는 그 뒤 권한을 3단계로 나누었다고 해요.</li>
+<li><b>하지 말라고 해도 눌렀어요.</b> ‘주문하지 마’라고 적었는데 주문하기 버튼까지 눌렀다는 사용 기록이 있어요. 말로 하는 약속만으로는 부족하고, 카드를 연결하지 않는 것이 더 확실해요.</li>
+<li><b>나누기 기능이 멈췄어요.</b> 뮤즈의 대화 공유 주소를 다른 사람이 찾아낼 수 있다는 지적이 나와, 메타가 그 기능을 멈췄어요.</li>
+</ul>
+<p>두 앱이 나쁘다는 뜻이 아니에요. 새로 나온 도구는 이렇게 고쳐지면서 자라요. 그래서 처음에는 작은 일부터 맡겨요.</p></section>
+
+<section class="wrap"><h2>잘못되면 누구 책임일까요?</h2>
+<p>피클 약관에는 피클이 내 지시로 한 일은 <b>이용자가 한 일</b>이라고 적혀 있어요. 뮤즈 약관도 지시한 사람의 책임을 강조해요. AI가 보낸 메일도 받는 사람에게는 내가 보낸 메일이에요.</p>
+<div class="deep"><p>약관이 있다고 해서 모든 손해를 이용자가 떠안는 것은 아닙니다. 책임은 지시 내용, 서비스의 안전조치, 피해가 생긴 과정에 따라 달라질 수 있고, 한국에는 아직 이에 관한 판례나 업계 공통 규칙이 없다고 보도되었습니다. 문제가 생기면 작업 기록, 승인 화면, 결제 내역을 먼저 저장해 두세요.</p></div></section>
+
+<section class="wrap"><h2>비서와 맺는 안전 약속</h2>
+<p>AI 비서를 처음 쓸 때 첫 대화에 보내면 좋은 글이에요. 복사해서 가족에게 보여 주어도 좋아요.</p>
+<div class="game"><div class="note" id="promise">앞으로 지킬 약속이야.
+1. 전화, 메시지, 메일은 보내기 전에 내용을 보여 주고 내 허락을 받아.
+2. 돈을 쓰는 일은 값, 개수, 받는 곳을 보여 주고 매번 허락을 받아.
+3. 내 주소, 전화번호, 가족 이야기를 다른 사람에게 말하지 마.
+4. 모르거나 막히면 지어내지 말고 “확인 못 함”이라고 말해.</div>
+<button class="main" data-copy="#promise">약속 복사하기</button></div>
+<p>약속을 보냈더라도 설정에서 권한을 함께 줄여야 해요. AI가 약속을 잊을 수도 있어요.</p></section>
+
+<section class="wrap"><h2>마음이 힘들 때는 사람에게</h2>
+<p>AI 비서는 다정하게 말하지만 사람은 아니에요. 걱정이나 슬픔이 크면 믿을 수 있는 어른에게 이야기해요. 청소년 상담 전화 <b>1388</b>, 자살 예방 상담 전화 <b>109</b>는 하루 내내 열려 있어요. 급하고 위험할 때는 <b>112</b>나 <b>119</b>에 직접 전화해요.</p></section>
+<section class="wrap check" data-lesson="06-safe"><h2>확인 문제</h2><p>둘 다 맞히면 6번 도장이 찍혀요.</p><div class="quiz"><p class="q">“주문하지 마”라고 말해 두었어요. 이제 카드를 연결해도 완전히 안전할까요?</p><div class="opts"><button data-why="AI가 지시를 어긴 사용 기록이 있어요.">네, 약속했으니까요</button><button data-ok data-why="열쇠를 주지 않는 것이 말로 하는 약속보다 확실해요.">아니요, 필요하지 않으면 연결하지 않아요</button><button data-why="비밀 정보는 채팅에 적지 않아요.">카드 번호를 채팅에 적으면 더 안전해요</button></div><p class="say" hidden aria-live="polite"></p></div><div class="quiz"><p class="q">AI 비서가 내 부탁으로 친구에게 잘못된 메시지를 보냈어요. 친구에게는 누가 보낸 것으로 보일까요?</p><div class="opts"><button data-why="친구는 내 이름으로 온 글을 봐요.">AI 회사</button><button data-ok data-why="그래서 보내기 전에 내가 읽어야 해요.">나</button><button data-why="보낸 사람은 분명히 표시돼요.">아무도 아님</button></div><p class="say" hidden aria-live="polite"></p></div><div class="done" hidden role="status"><h3>6번 도장을 받았어요!</h3><p>다음 단원으로 가 볼까요?</p></div></section>
+<div class="wrap pager"><a href="05-check.html">이전: 결과를 확인하는 탐정</a><a class="next" href="07-start.html">다음: 진짜로 시작하기</a></div>
+</main>
+<footer><div class="wrap"><p><b>확인한 자료</b> (2026년 12월 30일 기준). 서비스는 자주 바뀌니 나이, 요금, 기능은 앱에서 다시 확인하세요.</p><ul><li><a href="https://pickle.com/ko/terms-of-service">피클 이용약관(2026-12-30 시행)</a></li><li><a href="https://pickle.com/ko/privacy-policy">피클 개인정보 처리방침</a></li><li><a href="https://muse.ai/terms">Muse 이용약관</a></li><li><a href="https://www.ddaily.co.kr/page/view/2026120411371998928">디지털데일리: 피클에 기업들 잇따라 빗장(2026-12-04)</a></li><li><a href="https://www.tech42.co.kr/%ED%94%BC%ED%81%B4%EC%9D%80-%EB%A7%89%ED%9E%88%EA%B3%A0-%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C%EB%8A%94-%EA%B8%88%EC%A7%80%ED%96%88%EB%8B%A4%EB%82%B4-%EB%8C%80%EC%8B%A0/">테크42: ‘내 대신 일하는 AI’ 문은 누가 여나</a></li><li><a href="https://gptssam.com/guides/pickle-ai-guide/">지피티쌤: 피클 사용기(유치원 15곳 전화 포함)</a></li><li><a href="https://en.wikipedia.org/wiki/Muse_(AI_agent)">위키백과: Muse (AI agent)(영어, 보도 출처 모음)</a></li></ul>
+<p>이 교안은 피클과 메타가 만들거나 후원한 것이 아닙니다. 그림은 새로 그린 것이고, 모의 체험은 진짜 AI를 부르지 않습니다. 이름이나 답을 바깥으로 보내지 않고, 도장과 점검 표시는 이 브라우저에만 저장합니다.</p></div></footer>
+<script src="../assets/play.js"></script>
+</body>
+</html>
