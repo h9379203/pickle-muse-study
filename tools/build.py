@@ -32,7 +32,7 @@ BOTH = place(PICKLE, 0, 24, 170) + place(MUSE, 136, 24, 170)
 L = [
     dict(slug="01-agent", t="대답하는 AI, 일하는 AI", d="같은 부탁을 해도 결과가 달라요", c="sky", min=10, pic=scene(place(PICKLE, 0, 40, 160) + '<rect x="160" y="30" width="126" height="76" rx="22" fill="#fff" stroke="#1d1a3d" stroke-width="7"/><path d="M186 58h74M186 80h46" stroke="#1d1a3d" stroke-width="7" stroke-linecap="round"/><path d="M184 104l-18 24 40-24" fill="#fff" stroke="#1d1a3d" stroke-width="7" stroke-linejoin="round"/>'),
          lead="AI가 글로만 대답하지 않고 심부름까지 한다면 무엇이 달라질까요?"),
-    dict(slug="02-two", t="피클과 뮤즈는 누구일까", d="잘하는 일과 쓸 수 있는 나이를 비교해요", c="", min=10, pic=scene(BOTH), lead="두 AI 비서를 나란히 놓고 닮은 점과 다른 점을 찾아봐요."),
+    dict(slug="02-two", t="피클과 뮤즈는 누구일까", d="잘하는 일, 쓸 수 있는 나이, AI 모델을 비교해요", c="", min=10, pic=scene(BOTH), lead="두 AI 비서를 나란히 놓고 닮은 점과 다른 점을 찾아봐요."),
     dict(slug="03-ask", t="똑똑하게 부탁하기", d="네 조각으로 부탁 쪽지를 만들어요", c="me", min=10, pic=scene(NOTE + place(MUSE, 0, 66, 150)), lead="부탁이 또렷하면 비서가 덜 헷갈려요. 쪽지를 직접 만들어 봐요."),
     dict(slug="04-watch", t="맡기고 지켜보기", d="모의 휴대폰으로 심부름을 이끌어요", c="p", min=10, pic=scene(place(ROBOT, 0, 56, 150) + HAND), lead="비서가 물어볼 때마다 허락할지 멈출지 정해요. 실수를 잡아낼 수 있을까요?"),
     dict(slug="05-check", t="결과를 확인하는 탐정", d="그럴듯한 표에서 틀린 곳을 찾아요", c="sky", min=10, pic=scene(place(MUSE, 0, 60, 150) + LENS), lead="자신 있게 말하는 답도 틀릴 수 있어요. 탐정이 되어 찾아봐요."),
@@ -52,10 +52,13 @@ S = dict(
     mtos=("Muse 이용약관", "https://muse.ai/terms"),
     mapp=("App Store: Meta Muse", "https://apps.apple.com/kr/app/meta-muse/id6760173601"),
     mwiki=("위키백과: Muse (AI agent)(영어, 보도 출처 모음)", "https://en.wikipedia.org/wiki/Muse_(AI_agent)"),
+    mus=("메타 뉴스룸: Introducing Muse(2026-09, 영어)", "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"),
+    mwon=("메타 뉴스룸: Introducing Muse Wonder(2026-10, 영어)", "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"),
+    her=("헤럴드경제: 피클, 국산 AI 모델 도입 검토(2026-12)", "https://biz.heraldcorp.com/article/10974218"),
     dd=("디지털데일리: 피클에 기업들 잇따라 빗장(2026-12-04)", "https://www.ddaily.co.kr/page/view/2026120411371998928"),
     t42=("테크42: ‘내 대신 일하는 AI’ 문은 누가 여나", "https://www.tech42.co.kr/%ED%94%BC%ED%81%B4%EC%9D%80-%EB%A7%89%ED%9E%88%EA%B3%A0-%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C%EB%8A%94-%EA%B8%88%EC%A7%80%ED%96%88%EB%8B%A4%EB%82%B4-%EB%8C%80%EC%8B%A0/"),
 )
-SRC = {"01-agent": "papp mkr", "02-two": "ptos ppriv papp mkr mctl mtos dd", "03-ask": "ptos mctl", "04-watch": "papp mctl msec",
+SRC = {"01-agent": "papp mkr", "02-two": "ptos ppriv papp mkr mctl mtos mus mwon her dd", "03-ask": "ptos mctl", "04-watch": "papp mctl msec",
        "05-check": "pguide pcall", "06-safe": "ptos ppriv mtos dd t42 pcall mwiki", "07-start": "ptos ppriv papp mapp mctl mtos dd", "": "ptos mctl"}
 
 
@@ -124,7 +127,7 @@ AGES = [
     ("만 18세", "deep", "<b>둘 다 쓸 수 있어요.</b> 다만 피클은 만 19세 미만이면 보호자 동의가 필요해요. 1~6단원을 먼저 보고 7단원의 점검표로 시작하세요."),
     ("만 19세부터", "deep", "<b>둘 다 쓸 수 있어요.</b> 바쁘면 3, 4, 6단원을 먼저 보고 7단원의 점검표로 시작하세요. 어린이와 함께라면 ‘쉽게’로 바꿔 보세요."),
 ]
-WORDS = [("AI", "사람처럼 글을 읽고 쓰고 판단하도록 만든 컴퓨터 프로그램이에요."), ("에이전트", "대신 일해 주는 AI예요. 이 교안에서는 AI 비서라고 불러요."),
+WORDS = [("AI", "사람처럼 글을 읽고 쓰고 판단하도록 만든 컴퓨터 프로그램이에요."), ("AI 모델", "글을 읽고 답을 만들어 내는 AI의 머리예요. 앱은 그 머리를 담은 몸이에요."), ("에이전트", "대신 일해 주는 AI예요. 이 교안에서는 AI 비서라고 불러요."),
          ("프롬프트", "AI에게 하는 부탁이나 질문이에요. 3단원의 ‘부탁 쪽지’가 프롬프트예요."), ("권한", "무엇을 보고 무엇을 할 수 있는지 정한 것이에요. 열쇠와 같아요."),
          ("승인", "해도 된다고 허락하는 일이에요."), ("연결", "메일이나 달력 같은 다른 앱을 비서가 쓰게 이어 주는 일이에요. 뮤즈에서는 커넥터라고 해요."),
          ("환각", "AI가 없는 사실을 진짜처럼 지어내는 일이에요."), ("한도", "하루나 한 달에 쓸 수 있는 양이에요.")]
