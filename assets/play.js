@@ -130,6 +130,9 @@
     });
   });
 
+  /* 활용법 갈래 고르기 */
+  $$('.filter .pill').forEach(b => b.onclick = () => { $$('.filter .pill').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.tips li').forEach(x => { x.hidden = !!b.dataset.kind && x.dataset.kind !== b.dataset.kind; }); });
+
   /* 점검표 */
   const todo = db.get('todo', {}); $$('.todo input').forEach(c => { c.checked = !!todo[c.id]; c.onchange = () => { todo[c.id] = c.checked; db.set('todo', todo); }; });
 })();

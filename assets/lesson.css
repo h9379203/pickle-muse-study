@@ -141,6 +141,21 @@ tbody th{white-space:nowrap;color:var(--mut);font-weight:700}
 .panelP{background:var(--pbg);border-radius:26px;padding:22px 24px;margin:18px 0}
 .panelM{background:var(--mbg);border-radius:26px;padding:22px 24px;margin:18px 0}
 
+/* 활용법 */
+.tipnav{color:var(--ink);font-weight:700;font-size:16px;white-space:nowrap}
+.tipnav[aria-current]{color:var(--me)}
+.marks{list-style:none;padding:0;display:grid;gap:8px}
+.marks li{display:grid;grid-template-columns:auto 1fr;gap:14px;border-radius:16px;padding:12px 16px;background:var(--gobg)}
+.marks li.no{background:var(--stopbg)}
+.marks li>b{font:400 19px/1.6 "Jua",sans-serif;color:var(--go)}.marks li.no>b{color:var(--stop)}
+.marks small{display:block;color:var(--mut);font-size:15.5px;line-height:1.6}
+.paper{border:2px solid var(--line);border-radius:18px;padding:6px 20px;margin:12px 0;font-size:16px;line-height:1.7;max-height:520px;overflow:auto}
+.paper table{font-size:15px;min-width:560px}.paper thead th{font:700 15px "Noto Sans KR",sans-serif}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+main section>h3{margin-top:26px}
+.path .n.p{background:var(--pbg);color:var(--p)}.path .n.m{background:var(--mbg);color:var(--m)}
+.tips .t{text-align:right}
+
 /* 첫 화면 */
 .path{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
 .path a{display:grid;grid-template-columns:58px 1fr auto;gap:18px;align-items:center;background:var(--soft);border-radius:24px;padding:16px 22px;color:var(--ink);text-decoration:none}

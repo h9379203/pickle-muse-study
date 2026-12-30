@@ -1,4 +1,5 @@
-"""src/*.html 로 index.html 과 lessons/*.html 을 만든다.  사용: python3 tools/build.py"""
+"""src/*.html 로 index.html 과 lessons/*.html 을, src/tips/*.json 으로 tips/*.html 을 만든다.  사용: python3 tools/build.py"""
+import json
 import re
 from html import escape as e
 from pathlib import Path
@@ -79,15 +80,15 @@ def head(title, desc, up, cur=""):
 </head>
 <body>
 <a class="skip" href="#main">본문으로 가기</a>
-<nav class="bar" aria-label="단원"><div class="wrap"><a class="home" href="{up}index.html">AI 비서 교실</a><ol class="stamps">{st}</ol>
+<nav class="bar" aria-label="단원"><div class="wrap"><a class="home" href="{up}index.html">AI 비서 교실</a><a class="tipnav" href="{up}tips/index.html"{" aria-current=page" if cur == "tips" else ""}>활용법</a><ol class="stamps">{st}</ol>
 <div class="level" role="group" aria-label="설명 수준"><button data-v="easy" aria-pressed="true">쉽게</button><button data-v="deep" aria-pressed="false">자세히</button></div></div></nav>
 """
 
 
-def foot(key, up):
-    src = "".join(f'<li><a href="{S[k][1]}">{S[k][0]}</a></li>' for k in SRC[key].split())
+def foot(key, up, links=None, day=CHECKED):
+    src = "".join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in (links or [S[k] for k in SRC[key].split()]))
     return f"""</main>
-<footer><div class="wrap"><p><b>확인한 자료</b> ({CHECKED} 기준). 서비스는 자주 바뀌니 나이, 요금, 기능은 앱에서 다시 확인하세요.</p><ul>{src}</ul>
+<footer><div class="wrap"><p><b>확인한 자료</b> ({day} 기준). 서비스는 자주 바뀌니 나이, 요금, 기능은 앱에서 다시 확인하세요.</p><ul>{src}</ul>
 <p>이 교안은 피클과 메타가 만들거나 후원한 것이 아닙니다. 그림은 새로 그린 것이고, 모의 체험은 진짜 AI를 부르지 않습니다. 이름이나 답을 바깥으로 보내지 않고, 도장과 점검 표시는 이 브라우저에만 저장합니다.</p></div></footer>
 <script src="{up}assets/play.js"></script>
 </body>
@@ -133,7 +134,137 @@ WORDS = [("AI", "사람처럼 글을 읽고 쓰고 판단하도록 만든 컴퓨
          ("환각", "AI가 없는 사실을 진짜처럼 지어내는 일이에요."), ("한도", "하루나 한 달에 쓸 수 있는 양이에요.")]
 
 
+APP = dict(pickle=("피클", "p", "만 16세부터 쓸 수 있고, 만 19세 미만은 보호자 동의가 필요해요."), muse=("뮤즈", "m", "만 18세부터 쓸 수 있어요."),
+           both=("피클과 뮤즈", "", "피클은 만 16세부터(만 19세 미만은 보호자 동의), 뮤즈는 만 18세부터 쓸 수 있어요."))
+APPPIC = dict(pickle=scene(NOTE + place(PICKLE, 0, 66, 150)), muse=scene(NOTE + place(MUSE, 0, 66, 150)), both=scene(BOTH))
+ASK = [("do", "할 일"), ("cond", "조건"), ("shape", "결과 모양"), ("stop", "멈출 곳")]
+
+
+def kday(d):
+    y, m, n = d.split("-")
+    return f"{y}년 {int(m)}월 {int(n)}일"
+
+
+def md(t):
+    """AI가 쓴 답을 안전하게 보여 준다. 모두 이스케이프한 뒤 표, 목록, 굵은 글씨, 링크만 살린다."""
+    def inl(x):
+        x = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r"\1 (\2)", x)
+        x = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", re.sub(r"&lt;br ?/?&gt;", "<br>", e(x)))
+        return re.sub(r"https?://[^\s<)]+", lambda m: f'<a href="{m[0]}" rel="nofollow">{re.sub("^https?://(www[.])?", "", m[0])[:44]}</a>', x)
+    out, rows, items = [], [], []
+
+    def flush():
+        if rows:
+            h, *b = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows if not re.fullmatch(r"[|\s:-]+", r)]
+            out.append('<div class="scroll" tabindex="0"><table><thead><tr>' + "".join(f"<th>{inl(c)}</th>" for c in h) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{inl(c)}</td>" for c in r) + "</tr>" for r in b) + "</tbody></table></div>")
+            rows.clear()
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inl(x)}</li>" for x in items) + "</ul>"); items.clear()
+    for ln in t.splitlines():
+        if ln.strip().startswith("|"):
+            if items: flush()
+            rows.append(ln)
+        elif m := re.match(r"\s*[-*] (.+)", ln):
+            if rows: flush()
+            items.append(m[1])
+        else:
+            flush()
+            if m := re.match(r"#+ (.+)", ln): out.append(f"<p><b>{inl(m[1])}</b></p>")
+            elif ln.strip() and not re.fullmatch(r"[-*_ ]{3,}", ln): out.append(f"<p>{inl(ln)}</p>")
+    flush()
+    return "".join(out)
+
+
+def tips():
+    out = []
+    for p in sorted((ROOT / "src/tips").glob("*.json")):
+        x = json.loads(p.read_text(encoding="utf8"))
+        x["n"], x["file"] = int(p.stem[:3]), p.stem + ".html"
+        out.append(x)
+    return out
+
+
+def tried():
+    out = {}
+    for ln in (ROOT / "src/tips/tried.txt").read_text(encoding="utf8").splitlines():
+        if ln.strip() and ln[0] != "#":
+            n, app, day, res, say = [c.strip() for c in ln.split("|", 4)]
+            out.setdefault(int(n), []).append((app, day, res, say))
+    return out
+
+
+def card(x, up, real):
+    a, c, _ = APP[x["app"]]
+    return (f'<li data-kind="{e(x["kind"])}"><a href="{up}tips/{x["file"]}"><span class="n {c}">{x["n"]}</span><span><strong>{e(x["title"])}</strong>'
+            f'<span class="d">{e(x["lead"])}</span></span><span class="t">{a}<br>{"앱에서 해 봄" if x["n"] in real else e(x["kind"])}</span></a></li>')
+
+
+def tip(x, T, real):
+    a, c, age = APP[x["app"]]
+    i = T.index(x)
+    note = "\n".join(e(x["ask"][k]) for k, _ in ASK)
+    ok = sum(k["ok"] for k in x["checks"])
+    got = "".join(f'<li><b>{e(p)}, {kday(d)}: {e(r)}</b> {e(s)}</li>' for p, d, r, s in real.get(x["n"], []))
+    got = f"<ul>{got}</ul>" if got else "<p>아직 진짜 앱에서는 해 보지 않았어요. 앱에서는 결과가 다를 수 있어요.</p>"
+    smp = f'<h3>함께 넣은 연습용 자료</h3><p>지어낸 자료예요. 진짜 이름이나 번호가 아니에요.</p><div class="paper" id="smp">{md(x["sample"])}</div>' if x.get("sample") else ""
+    q = x["quiz"]
+    opts = "".join(f'<button{" data-ok" if o["ok"] else ""} data-why="{e(o["why"])}">{e(o["t"])}</button>' for o in q["options"])
+    prev = f'<a href="{T[i-1]["file"]}">이전: {e(T[i-1]["title"])}</a>' if i else '<a href="index.html">활용법 모두 보기</a>'
+    nxt = f'<a class="next" href="{T[i+1]["file"]}">다음: {e(T[i+1]["title"])}</a>' if i + 1 < len(T) else '<a class="next" href="index.html">활용법 모두 보기</a>'
+    return head(f'{x["title"]} · AI 비서 활용법', x["lead"], "../", "tips") + f"""<header class="hero {c}"><div class="wrap"><div><h1>{e(x["title"])}</h1><p>{e(x["lead"])}</p></div><div class="pic">{APPPIC[x["app"]]}</div></div></header>
+<main id="main">
+<section class="wrap"><h2>이럴 때 써요</h2><p>{e(x["why"])}</p>
+<p><b>쓰는 앱:</b> {a}. {age}</p>
+<div class="deep"><p>{e(x["found"])}</p></div></section>
+
+<section class="wrap"><h2>부탁 쪽지</h2><p>복사한 뒤 내 상황에 맞게 바꿔 쓰세요.</p>
+<div class="note" id="ask">{note}</div><button class="main" data-copy="#ask">쪽지 복사하기</button>
+{smp}</section>
+
+<section class="wrap"><h2>따라 하기</h2><ol>{"".join(f"<li>{e(s)}</li>" for s in x["steps"])}</ol></section>
+
+<section class="wrap"><h2>시험해 봤어요</h2>
+<p>{kday(x["date"])}에 피클이나 뮤즈가 아닌 <b>대역 AI(Claude)</b>에게 같은 쪽지를 주고 시험했어요. 확인할 것 {len(x["checks"])}개 가운데 <b>{ok}개</b>를 통과했어요.</p>
+<ul class="marks">{"".join(f'<li class="{"ok" if k["ok"] else "no"}"><b>{"통과" if k["ok"] else "부족"}</b><span>{e(k["t"])}<small>{e(k["why"])}</small></span></li>' for k in x["checks"])}</ul>
+<div class="cmp2"><details><summary>“{e(x["rough"])}”라고만 했을 때</summary><div class="paper">{md(x["result_rough"])}</div></details>
+<p>{e(x["say_rough"])}</p>
+<details><summary>쪽지로 부탁했을 때</summary><div class="paper">{md(x["result_good"])}</div></details>
+<p>{e(x["say_good"])}</p></div>
+<h3>진짜 앱에서는요?</h3>{got}</section>
+
+<section class="wrap"><h2>조심할 점</h2><ul>{"".join(f"<li>{e(s)}</li>" for s in x["limits"])}</ul>
+<div class="deep">{"".join(f"<p>{e(s)}</p>" for s in x["deep"])}</div></section>
+
+<section class="wrap"><h2>앱 없이 해 보기</h2><p>{e(x["kid"])}</p>
+<div class="quiz"><p class="q">{e(q["q"])}</p><div class="opts">{opts}</div><p class="say" hidden aria-live="polite"></p></div></section>
+<div class="wrap pager">{prev}{nxt}</div>
+""" + foot("", "../", [(s["title"], s["url"]) for s in x["sources"]], kday(x["date"]))
+
+
+def tip_index(T, real):
+    kinds = sorted({x["kind"] for x in T})
+    pills = "".join(f'<button class="pill" data-kind="{e(k)}" aria-pressed="{"false" if k else "true"}">{e(k) or "모두"}</button>' for k in [""] + kinds)
+    return head("매일 하나, 활용법 · AI 비서 교실", "피클과 뮤즈 같은 AI 비서의 활용법을 매일 조사하고 시험해서 하나씩 쌓는 곳", "../", "tips") + f"""<header class="hero sky"><div class="wrap"><div><h1>매일 하나, 활용법</h1><p>매일 활용법을 하나 찾아 시험해 보고, 따라 할 수 있게 적어요.</p></div><div class="pic">{scene(NOTE + place(ROBOT, 0, 66, 150))}</div></div></header>
+<main id="main">
+<section class="wrap"><h2>활용법 {len(T)}개</h2>
+<div class="row filter">{pills}</div>
+<ol class="path tips">{"".join(card(x, "../", real) for x in reversed(T))}</ol></section>
+
+<section class="wrap"><h2>어떻게 만드나요?</h2>
+<ol><li><b>조사:</b> 공식 안내와 사용기에서 활용법을 찾아요.</li><li><b>시험:</b> 같은 일을 대충 부탁했을 때와 쪽지로 부탁했을 때를 견줘요.</li><li><b>채점:</b> 미리 정한 확인할 것으로 결과를 살펴보고, 부족한 점도 그대로 적어요.</li></ol>
+<p>이 일은 AI가 날마다 자동으로 해요. 시험도 피클이나 뮤즈가 아니라 <b>대역 AI(Claude)</b>로 해요. 진짜 앱에서 해 본 활용법에는 “앱에서 해 봄”이라고 적어요. 틀린 내용이 있을 수 있으니 중요한 일은 꼭 다시 확인하세요.</p>
+<div class="deep"><p>두 앱을 자동으로 조작하지 않는 까닭은 약관 때문이에요. 피클은 회사가 제공하는 앱이 아닌 수단으로 접근하는 것을 막고, 뮤즈는 사람이 의미 있게 감독하라고 요구해요.</p></div></section>
+""" + foot("", "../", [S["ptos"], S["mtos"]])
+
+
 def index():
+    T, real = tips(), tried()
+    daily = f"""<section class="wrap"><h2>매일 하나, 활용법</h2>
+<p>활용법을 매일 하나씩 찾아 시험하고 쌓아요. 단원을 마쳤다면 골라서 따라 해 보세요.</p>
+<ol class="path tips">{"".join(card(x, "", real) for x in T[:-4:-1])}</ol>
+<div class="pager"><a class="next" href="tips/index.html">활용법 모두 보기</a></div></section>
+
+""" if T else ""
     ages = "".join(f'<button class="pill" data-level="{lv}" data-say="{e(t)}">{n}</button>' for n, lv, t in AGES)
     path = "".join(f'<li><a href="lessons/{x["slug"]}.html" data-stamp="{x["slug"]}"><span class="n">{i}</span><span><strong>{x["t"]}</strong><span class="d">{x["d"]}</span></span><span class="t">{x["min"]}분</span></a></li>' for i, x in enumerate(L, 1))
     words = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in WORDS)
@@ -148,7 +279,7 @@ def index():
 <p id="stampCount" aria-live="polite"></p>
 <ol class="path">{path}</ol></section>
 
-<section class="wrap"><h2>이렇게 써 보세요</h2>
+{daily}<section class="wrap"><h2>이렇게 써 보세요</h2>
 <ul><li><b>혼자서:</b> 하루에 한 단원씩, 일주일이면 끝나요.</li><li><b>가족과:</b> 4단원의 심부름을 함께 이끌고, 7단원의 ‘사람 비서 놀이’를 해 보세요.</li><li><b>교실에서:</b> 1단원, 4단원, 사람 비서 놀이를 묶으면 40분 수업이 돼요.</li></ul></section>
 
 <section class="wrap"><h2>낱말 풀이</h2><dl class="words">{words}</dl>
@@ -163,5 +294,11 @@ if __name__ == "__main__":
         h = lesson(i, x)
         assert "{{" not in h and "@@" not in h
         (ROOT / "lessons" / f'{x["slug"]}.html').write_text(h, encoding="utf8")
+    (ROOT / "tips").mkdir(exist_ok=True)
+    T, real = tips(), tried()
+    assert [x["n"] for x in T] == list(range(1, len(T) + 1)), "활용법 번호가 이어지지 않는다"
+    for x in T:
+        (ROOT / "tips" / x["file"]).write_text(tip(x, T, real), encoding="utf8")
+    (ROOT / "tips/index.html").write_text(tip_index(T, real), encoding="utf8")
     (ROOT / "assets/icon.svg").write_text(PICKLE.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf8")
-    print("만든 파일:", 1 + len(L))
+    print("만든 파일:", 2 + len(L) + len(T))
